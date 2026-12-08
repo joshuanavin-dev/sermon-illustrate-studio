@@ -265,7 +265,6 @@ function extractSlidePalette(imgElement) {
   };
 }
 
-// Resize large phone camera photos down to max 1280px JPEG so Vercel payload limits are never exceeded
 function compressSlideImage(imgElement) {
   const maxDim = 1280;
   let { width, height } = imgElement;
@@ -917,7 +916,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
-              <Sparkles className="w-5 h-5"/>
+              <Sparkles className="w-5 h-5" />
             </div>
             <div>
               <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
@@ -932,7 +931,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
           <div className="flex items-center gap-2">
             {showPasscodeInput ? (
               <div className="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-lg border border-slate-200">
-                <Lock className="w-3.5 h-3.5 text-slate-500"/>
+                <Lock className="w-3.5 h-3.5 text-slate-500" />
                 <input
                   type="password"
                   value={accessCode}
@@ -957,7 +956,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                     : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
                 }`}
               >
-                <Lock className="w-3.5 h-3.5"/>
+                <Lock className="w-3.5 h-3.5" />
                 {accessCode ? "Passcode Set" : "Passcode"}
               </button>
             )}
@@ -973,7 +972,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
           <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
             <div className="flex items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-indigo-600"/>
+                <BookOpen className="w-4 h-4 text-indigo-600" />
                 <h2 className="text-sm font-bold text-slate-900">Sermon Notes</h2>
               </div>
               <div className="flex items-center gap-1.5">
@@ -1014,7 +1013,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
           <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
             <div className="flex items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2">
-                <ImageIcon className="w-4 h-4 text-indigo-600"/>
+                <ImageIcon className="w-4 h-4 text-indigo-600" />
                 <h2 className="text-sm font-bold text-slate-900">Title Slide Image</h2>
               </div>
               {slideImage && (
@@ -1023,7 +1022,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                   onClick={() => setUsePresetPalette((v) => !v)}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700"
                 >
-                  <Palette className="w-3.5 h-3.5"/>
+                  <Palette className="w-3.5 h-3.5" />
                   {usePresetPalette ? "Use Slide Colors" : "Use Preset Theme"}
                 </button>
               )}
@@ -1059,7 +1058,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                     : "border-slate-200 hover:border-indigo-400 hover:bg-slate-50"
                 }`}
               >
-                <Upload className="w-6 h-6 text-slate-400 mx-auto mb-2"/>
+                <Upload className="w-6 h-6 text-slate-400 mx-auto mb-2" />
                 <p className="text-xs font-semibold text-slate-700">
                   Click or drag & drop sermon title slide
                 </p>
@@ -1103,7 +1102,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                         className="p-1.5 rounded-md bg-rose-500/90 text-white hover:bg-rose-600 transition"
                         title="Remove slide"
                       >
-                        <Trash2 className="w-3.5 h-3.5"/>
+                        <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
@@ -1146,7 +1145,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4">
               <div className="flex items-center gap-2 mb-2.5">
-                <Globe className="w-4 h-4 text-indigo-600"/>
+                <Globe className="w-4 h-4 text-indigo-600" />
                 <h2 className="text-sm font-bold text-slate-900">Infographic Language</h2>
               </div>
               <select
@@ -1164,7 +1163,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
 
             <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4">
               <div className="flex items-center gap-2 mb-2.5">
-                <HelpCircle className="w-4 h-4 text-indigo-600"/>
+                <HelpCircle className="w-4 h-4 text-indigo-600" />
                 <h2 className="text-sm font-bold text-slate-900">Discussion Questions</h2>
               </div>
               <select
@@ -1190,12 +1189,12 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
           >
             {isGenerating ? (
               <>
-                <RefreshCw className="w-4 h-4 animate-spin"/>
+                <RefreshCw className="w-4 h-4 animate-spin" />
                 <span>{generationStep || "Generating Infographic..."}</span>
               </>
             ) : (
               <>
-                <Sparkles className="w-4 h-4"/>
+                <Sparkles className="w-4 h-4" />
                 <span>
                   {selectedAgeGroup !== "N/A"
                     ? "Generate 2-Page Infographic"
@@ -1207,7 +1206,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
 
           {errorMessage && (
             <div className="rounded-xl bg-rose-50 border border-rose-200 p-3.5 flex items-start gap-2.5 text-rose-800 text-xs font-medium">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5"/>
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
               <span>{errorMessage}</span>
             </div>
           )}
@@ -1275,7 +1274,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  <Columns className="w-3.5 h-3.5"/>
+                  <Columns className="w-3.5 h-3.5" />
                   Both
                 </button>
               </div>
@@ -1295,7 +1294,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                       : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
                   }`}
                 >
-                  {isEditingPoints ? <Eye className="w-3.5 h-3.5"/> : <Edit3 className="w-3.5 h-3.5"/>}
+                  {isEditingPoints ? <Eye className="w-3.5 h-3.5" /> : <Edit3 className="w-3.5 h-3.5" />}
                   {isEditingPoints ? "Done Editing" : "Edit Points"}
                 </button>
 
@@ -1305,9 +1304,9 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition"
                 >
                   {copiedSuccess ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-600"/>
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5"/>
+                    <Copy className="w-3.5 h-3.5" />
                   )}
                   {copiedSuccess ? "Copied" : "Copy Text"}
                 </button>
@@ -1318,7 +1317,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                   onClick={handleRegenerateArtOnly}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 disabled:opacity-50 transition"
                 >
-                  <RefreshCw ""}`} "animate-spin" ${isGenerating : ? className="{`w-3.5" h-3.5/>
+                  <RefreshCw className={`w-3.5 h-3.5 ${isGenerating ? "animate-spin" : ""}`} />
                   New Art
                 </button>
 
@@ -1328,9 +1327,9 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition"
                 >
                   {downloadSuccess ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-400"/>
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
                   ) : (
-                    <Download className="w-3.5 h-3.5"/>
+                    <Download className="w-3.5 h-3.5" />
                   )}
                   {hasDiscussionQuestions ? "Download Both" : "Download PNG"}
                 </button>
@@ -1434,7 +1433,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
             {!structuredData && !isGenerating ? (
               <div className="text-center max-w-md py-12">
                 <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-4">
-                  <Sparkles className="w-7 h-7"/>
+                  <Sparkles className="w-7 h-7" />
                 </div>
                 <h3 className="text-base font-extrabold text-slate-900">
                   Ready to Illustrate Your Sermon
@@ -1474,7 +1473,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                           onClick={() => handleDownload("page1")}
                           className="text-xs font-bold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1"
                         >
-                          <Download className="w-3.5 h-3.5"/>
+                          <Download className="w-3.5 h-3.5" />
                           PNG
                         </button>
                       )}
@@ -1489,7 +1488,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                         />
                       ) : (
                         <div className="w-full h-full flex flex-col items-center justify-center text-white/80 p-6 text-center">
-                          <RefreshCw className="w-7 h-7 animate-spin mb-3 text-indigo-400"/>
+                          <RefreshCw className="w-7 h-7 animate-spin mb-3 text-indigo-400" />
                           <p className="text-xs font-semibold">
                             {generationStep || "Rendering Page 1..."}
                           </p>
@@ -1517,7 +1516,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                             onClick={() => handleDownload("page2")}
                             className="text-xs font-bold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1"
                           >
-                            <Download className="w-3.5 h-3.5"/>
+                            <Download className="w-3.5 h-3.5" />
                             PNG
                           </button>
                         )}
@@ -1532,7 +1531,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                           />
                         ) : (
                           <div className="w-full h-full flex flex-col items-center justify-center text-white/80 p-6 text-center">
-                            <RefreshCw className="w-7 h-7 animate-spin mb-3 text-indigo-400"/>
+                            <RefreshCw className="w-7 h-7 animate-spin mb-3 text-indigo-400" />
                             <p className="text-xs font-semibold">
                               {generationStep || "Illustrating Discussion Guide..."}
                             </p>
