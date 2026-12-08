@@ -21,50 +21,43 @@ import {
 
 const SAMPLE_SERMONS = [
   {
-    label: "Sample 1: The Power of a Touch",
-    text: `# The Power of a Touch
-Rev. Joe Ellis
+    label: "Sample 1: Faith That Reaches Out",
+    text: `# Faith That Reaches Out
+Pastor David Lin • Luke 8:43-48 (KJV)
 
-Luke 8:43-46
-“Now a woman, having a flow of blood for twelve years, who had spent all her livelihood on physicians and could not be healed by any, came from behind and touched the border of His garment. And immediately her flow of blood stopped. And Jesus said, “Who touched Me?” When all denied it, Peter and those with him said, “Master, the multitudes throng and press You, and You say, ‘Who touched Me?’ ” But Jesus said, “Somebody touched Me, for I perceived power going out from Me.””
+“And a woman having an issue of blood twelve years, which had spent all her living upon physicians, neither could be healed of any, came behind him, and touched the border of his garment: and immediately her issue of blood stanched.”
 
-True faith will always have some type of intentional action behind it. 
+1. Intentional Faith Requires Action
+True faith always moves beyond passive hope into deliberate action. She pressed through the crowd because she believed a single touch would restore her.
 
-Multitudes of people were touching Jesus. But He still felt the woman’s touch. There is a touch, and there is a TOUCH. 
+2. Crowd Contact vs. Desperate Touch
+Multitudes were thronging and pressing around Jesus, yet He immediately noticed one intentional touch of faith. There is casual proximity, and there is a touch that draws out grace.
 
-Don’t minimise the importance of desperation. Don’t minimise the importance of hunger. Don’t minimise the importance of fervency.
+3. Honesty Before the Savior
+When Jesus asked who touched Him, she came trembling and declared the whole truth before everyone. Faith brings our hidden struggles into the light of His mercy.
 
-Yes, everyone is given a measure of faith. But there is a faith that releases a measure of God. There is an ability for us to touch God the way the woman did, if we were desperate enough. 
-
-Luke 11:1
-“Now it came to pass, as He was praying in a certain place, when He ceased, that one of His disciples said to Him, “Lord, teach us to pray, as John also taught his disciples.””
-
-There is prayer and then there is the PRAYER that will loose the supernatural.`,
+4. Peace That Makes Us Whole
+“Daughter, be of good comfort: thy faith hath made thee whole; go in peace.” — Luke 8:48
+Jesus gives more than physical relief; He restores dignity, peace, and wholeness.`,
   },
   {
-    label: "Sample 2: Move It or Climb It",
-    text: `# Move it or Climb it
-Rev. Troy Wickett 
+    label: "Sample 2: Speak or Climb",
+    text: `# Speak or Climb
+Pastor Hannah Tan • Joshua 14:12 (KJV)
 
-Some believers are climbing mountains that God asked you to speak to. Likewise, some of us are speaking to mountains that God asked us to climb. 
+“Now therefore give me this mountain, whereof the LORD spake in that day...”
 
-Some mountains become appointments with God. They are classrooms where God can teach us. Some are altars. 
+1. Discern the Assignment
+Some obstacles are mountains God commands us to speak to in faith, while others are mountains He calls us to climb with endurance.
 
-Genesis 22:1
-Sensitivity always precedes assignment. 
-God won’t give you the challenge until He has done the heart test. Where is your heart at? 
-God will give you a direction but He will not give you the details. 
-If we obey God’s voice, there will be a fresh word. Not a word from 10 years ago. 
+2. Heart Preparation Precedes Promise
+God tests and shapes our character in quiet seasons before entrusting us with greater spiritual territory.
 
-Joshua 14:12
-“Now therefore, give me this mountain of which the LORD spoke in that day...”
-Some mountains stand between you and your promise. Others are part of your promise. 
-Every mountain God brings you to, it reveals something about you. Climb your mountain! 
+3. Don't Despise the Valley
+Valleys are where we learn to serve faithfully; mountaintops are where God reveals His glory and perspective.
 
-Matthew 17:1-5
-Don’t despise the valleys, because you’ll never get to the top of the mountain without them. Also note, mountains are invitation-only. Only those Jesus invited could come. 
-Valleys are where we serve. Mountains are where God reveals Himself to us.
-“The mountain was never the destination. The experience with God is.”`,
+4. The Encounter Is the Reward
+The mountain itself is never the final destination—walking closely with God along the climb is the true prize.`,
   },
 ];
 
@@ -189,7 +182,6 @@ function wrapTextLines(ctx, text, maxWidth) {
       currentLine = testLine;
     } else {
       if (currentLine) lines.push(currentLine);
-      // Handle very long unbroken words (e.g. non-spaced scripts)
       if (ctx.measureText(word).width > maxWidth) {
         let chunk = "";
         for (const char of word) {
@@ -273,9 +265,35 @@ function extractSlidePalette(imgElement) {
   };
 }
 
+// Resize large phone camera photos down to max 1280px JPEG so Vercel payload limits are never exceeded
+function compressSlideImage(imgElement) {
+  const maxDim = 1280;
+  let { width, height } = imgElement;
+  if (width > maxDim || height > maxDim) {
+    if (width >= height) {
+      height = Math.round((height * maxDim) / width);
+      width = maxDim;
+    } else {
+      width = Math.round((width * maxDim) / height);
+      height = maxDim;
+    }
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(imgElement, 0, 0, width, height);
+  const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.86);
+  return {
+    dataUrl: compressedDataUrl,
+    base64: compressedDataUrl.split(",")[1],
+    mimeType: "image/jpeg",
+  };
+}
+
 export default function App() {
   const [sermonNotes, setSermonNotes] = useState(SAMPLE_SERMONS[0].text);
-  const [slideImage, setSlideImage] = useState(null); // { dataUrl, base64, mimeType, palette }
+  const [slideImage, setSlideImage] = useState(null);
   const [usePresetPalette, setUsePresetPalette] = useState(false);
   const [selectedPresetId, setSelectedPresetId] = useState(PRESET_THEMES[0].id);
   const [selectedLangCode, setSelectedLangCode] = useState("en");
@@ -293,8 +311,8 @@ export default function App() {
   const [page1TypesetUrl, setPage1TypesetUrl] = useState(null);
   const [page2TypesetUrl, setPage2TypesetUrl] = useState(null);
 
-  const [viewMode, setViewMode] = useState("ai"); // "ai" | "typeset"
-  const [activePageTab, setActivePageTab] = useState("page1"); // "page1" | "page2" | "both"
+  const [viewMode, setViewMode] = useState("ai");
+  const [activePageTab, setActivePageTab] = useState("page1");
   const [isEditingPoints, setIsEditingPoints] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
   const [copiedSuccess, setCopiedSuccess] = useState(false);
@@ -313,7 +331,6 @@ export default function App() {
     document.title = "Sermon Illustrate Studio";
   }, []);
 
-  // Re-render Crisp Typeset PNGs whenever structuredData, theme, or slide image changes
   useEffect(() => {
     if (!structuredData) return;
     let cancelled = false;
@@ -352,20 +369,17 @@ export default function App() {
     if (!file || !file.type.startsWith("image/")) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
-      const dataUrl = ev.target.result;
-      const base64 = dataUrl.split(",")[1];
       const img = new Image();
       img.onload = () => {
         const palette = extractSlidePalette(img);
+        const compressed = compressSlideImage(img);
         setSlideImage({
-          dataUrl,
-          base64,
-          mimeType: file.type,
+          ...compressed,
           palette,
         });
         setUsePresetPalette(false);
       };
-      img.src = dataUrl;
+      img.src = ev.target.result;
     };
     reader.readAsDataURL(file);
   }
@@ -378,14 +392,12 @@ export default function App() {
     canvas.height = H;
     const ctx = canvas.getContext("2d");
 
-    // Background gradient
     const grad = ctx.createLinearGradient(0, 0, 0, H);
     grad.addColorStop(0, theme.bgTop);
     grad.addColorStop(1, theme.bgBottom);
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle atmospheric blend of uploaded title slide
     if (slideDataUrl) {
       await new Promise((resolve) => {
         const img = new Image();
@@ -404,7 +416,6 @@ export default function App() {
       });
     }
 
-    // Header
     const padX = 64;
     let curY = 76;
 
@@ -424,7 +435,6 @@ export default function App() {
     ctx.fillText(subtitle, W / 2, curY + 22);
     curY += 54;
 
-    // 4 Sections
     const sections = (data.sections || []).slice(0, 4);
     const remainingH = H - curY - 56;
     const gapY = 24;
@@ -433,7 +443,6 @@ export default function App() {
     sections.forEach((sec, idx) => {
       const cardY = curY + idx * (cardH + gapY);
 
-      // Card surface
       ctx.save();
       drawRoundedRectPath(ctx, padX, cardY, W - padX * 2, cardH, 20);
       ctx.fillStyle = theme.cardBg;
@@ -443,7 +452,6 @@ export default function App() {
       ctx.stroke();
       ctx.restore();
 
-      // Section Header Pill
       const pillH = 48;
       ctx.save();
       drawRoundedRectPath(ctx, padX + 24, cardY + 20, W - padX * 2 - 48, pillH, 12);
@@ -460,7 +468,6 @@ export default function App() {
       const clippedHeader = wrapTextLines(ctx, headerLabel, W - padX * 2 - 80)[0] || headerLabel;
       ctx.fillText(clippedHeader, padX + 42, cardY + 52);
 
-      // Quotes inside section
       let textY = cardY + 98;
       const maxTextW = W - padX * 2 - 56;
       const quotes = sec.quotes || [];
@@ -517,7 +524,6 @@ export default function App() {
     const padX = 64;
     let curY = 74;
 
-    // Audience Badge
     ctx.save();
     const badgeText = `SMALL GROUP DISCUSSION  •  ${ageGroupLabel.toUpperCase()}`;
     ctx.font = `800 21px ${FONT_STACK}`;
@@ -568,7 +574,6 @@ export default function App() {
       ctx.stroke();
       ctx.restore();
 
-      // Number circle
       ctx.save();
       ctx.beginPath();
       ctx.arc(padX + 46, cardY + 48, 22, 0, Math.PI * 2);
@@ -729,12 +734,10 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
       const hasQ = data.discussionQuestions && data.discussionQuestions.length > 0;
       setActivePageTab(hasQ ? "both" : "page1");
 
-      // Generate Page 1 AI illustration
       setGenerationStep("Illustrating Page 1 (Sermon Summary)...");
       const p1Url = await callIllustrateApi(buildPage1ImagePrompt(data));
       setPage1AiImage(p1Url);
 
-      // Generate Page 2 AI illustration if discussion questions exist
       if (hasQ) {
         setGenerationStep(`Illustrating Page 2 (${selectedAgeGroup} Discussion Guide)...`);
         const p2Url = await callIllustrateApi(buildPage2ImagePrompt(data));
@@ -772,19 +775,51 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
     }
   }
 
-  function triggerPngDownload(dataUrl, filename) {
+  async function dataUrlToFile(dataUrl, filename) {
+    const res = await fetch(dataUrl);
+    const blob = await res.blob();
+    return new File([blob], filename, { type: "image/png" });
+  }
+
+  async function triggerPngDownload(dataUrl, filename) {
     if (!dataUrl) return;
+
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    if (isMobile && navigator.canShare) {
+      try {
+        const file = await dataUrlToFile(dataUrl, filename);
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: filename,
+          });
+          setDownloadSuccess(true);
+          setTimeout(() => setDownloadSuccess(false), 2200);
+          return;
+        }
+      } catch (err) {
+        if (err.name === "AbortError") return;
+      }
+    }
+
+    const res = await fetch(dataUrl);
+    const blob = await res.blob();
+    const blobUrl = URL.createObjectURL(blob);
+
     const link = document.createElement("a");
-    link.href = dataUrl;
+    link.href = blobUrl;
     link.download = filename;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
     setDownloadSuccess(true);
     setTimeout(() => setDownloadSuccess(false), 2200);
   }
 
-  function handleDownload(which) {
+  async function handleDownload(which) {
     if (!structuredData) return;
     const slug = (structuredData.title || "sermon")
       .toLowerCase()
@@ -792,14 +827,30 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
       .replace(/(^-|-$)/g, "");
     const p1Source = viewMode === "ai" && page1AiImage ? page1AiImage : page1TypesetUrl;
     const p2Source = viewMode === "ai" && page2AiImage ? page2AiImage : page2TypesetUrl;
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    if (which === "both" && isMobile && p1Source && p2Source && navigator.canShare) {
+      try {
+        const f1 = await dataUrlToFile(p1Source, `sermon-illustrate-${slug}-${selectedLangCode}-p1.png`);
+        const f2 = await dataUrlToFile(p2Source, `sermon-illustrate-${slug}-${selectedLangCode}-p2-discussion.png`);
+        if (navigator.canShare({ files: [f1, f2] })) {
+          await navigator.share({ files: [f1, f2], title: structuredData.title || "Sermon Infographic" });
+          setDownloadSuccess(true);
+          setTimeout(() => setDownloadSuccess(false), 2200);
+          return;
+        }
+      } catch (err) {
+        if (err.name === "AbortError") return;
+      }
+    }
 
     if (which === "page1" || which === "both") {
-      triggerPngDownload(p1Source, `sermon-illustrate-${slug}-${selectedLangCode}-p1.png`);
+      await triggerPngDownload(p1Source, `sermon-illustrate-${slug}-${selectedLangCode}-p1.png`);
     }
     if ((which === "page2" || which === "both") && p2Source) {
       setTimeout(() => {
         triggerPngDownload(p2Source, `sermon-illustrate-${slug}-${selectedLangCode}-p2-discussion.png`);
-      }, 300);
+      }, 400);
     }
   }
 
@@ -866,7 +917,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
-              <Sparkles className="w-5 h-5" />
+              <Sparkles className="w-5 h-5"/>
             </div>
             <div>
               <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
@@ -881,7 +932,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
           <div className="flex items-center gap-2">
             {showPasscodeInput ? (
               <div className="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-lg border border-slate-200">
-                <Lock className="w-3.5 h-3.5 text-slate-500" />
+                <Lock className="w-3.5 h-3.5 text-slate-500"/>
                 <input
                   type="password"
                   value={accessCode}
@@ -906,7 +957,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                     : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
                 }`}
               >
-                <Lock className="w-3.5 h-3.5" />
+                <Lock className="w-3.5 h-3.5"/>
                 {accessCode ? "Passcode Set" : "Passcode"}
               </button>
             )}
@@ -918,11 +969,11 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN: 4 Clean Inputs */}
         <div className="lg:col-span-5 space-y-5">
-          {/* Input 1: Sermon Notes */}
+          {/* Sermon Notes */}
           <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
             <div className="flex items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-indigo-600" />
+                <BookOpen className="w-4 h-4 text-indigo-600"/>
                 <h2 className="text-sm font-bold text-slate-900">Sermon Notes</h2>
               </div>
               <div className="flex items-center gap-1.5">
@@ -959,11 +1010,11 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
             />
           </section>
 
-          {/* Input 2: Title Slide Image */}
+          {/* Title Slide Image */}
           <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
             <div className="flex items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2">
-                <ImageIcon className="w-4 h-4 text-indigo-600" />
+                <ImageIcon className="w-4 h-4 text-indigo-600"/>
                 <h2 className="text-sm font-bold text-slate-900">Title Slide Image</h2>
               </div>
               {slideImage && (
@@ -972,7 +1023,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                   onClick={() => setUsePresetPalette((v) => !v)}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700"
                 >
-                  <Palette className="w-3.5 h-3.5" />
+                  <Palette className="w-3.5 h-3.5"/>
                   {usePresetPalette ? "Use Slide Colors" : "Use Preset Theme"}
                 </button>
               )}
@@ -1008,7 +1059,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                     : "border-slate-200 hover:border-indigo-400 hover:bg-slate-50"
                 }`}
               >
-                <Upload className="w-6 h-6 text-slate-400 mx-auto mb-2" />
+                <Upload className="w-6 h-6 text-slate-400 mx-auto mb-2"/>
                 <p className="text-xs font-semibold text-slate-700">
                   Click or drag & drop sermon title slide
                 </p>
@@ -1052,7 +1103,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                         className="p-1.5 rounded-md bg-rose-500/90 text-white hover:bg-rose-600 transition"
                         title="Remove slide"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-3.5 h-3.5"/>
                       </button>
                     </div>
                   </div>
@@ -1060,7 +1111,6 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
               </div>
             )}
 
-            {/* Preset Fallback Selector */}
             {(!slideImage || usePresetPalette) && (
               <div className="mt-3 pt-3 border-t border-slate-100">
                 <p className="text-[11px] font-semibold text-slate-500 mb-2">
@@ -1092,11 +1142,11 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
             )}
           </section>
 
-          {/* Input 3 & 4: Language + Discussion Questions */}
+          {/* Language + Discussion Questions */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4">
               <div className="flex items-center gap-2 mb-2.5">
-                <Globe className="w-4 h-4 text-indigo-600" />
+                <Globe className="w-4 h-4 text-indigo-600"/>
                 <h2 className="text-sm font-bold text-slate-900">Infographic Language</h2>
               </div>
               <select
@@ -1114,7 +1164,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
 
             <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4">
               <div className="flex items-center gap-2 mb-2.5">
-                <HelpCircle className="w-4 h-4 text-indigo-600" />
+                <HelpCircle className="w-4 h-4 text-indigo-600"/>
                 <h2 className="text-sm font-bold text-slate-900">Discussion Questions</h2>
               </div>
               <select
@@ -1140,12 +1190,12 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
           >
             {isGenerating ? (
               <>
-                <RefreshCw className="w-4 h-4 animate-spin" />
+                <RefreshCw className="w-4 h-4 animate-spin"/>
                 <span>{generationStep || "Generating Infographic..."}</span>
               </>
             ) : (
               <>
-                <Sparkles className="w-4 h-4" />
+                <Sparkles className="w-4 h-4"/>
                 <span>
                   {selectedAgeGroup !== "N/A"
                     ? "Generate 2-Page Infographic"
@@ -1157,7 +1207,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
 
           {errorMessage && (
             <div className="rounded-xl bg-rose-50 border border-rose-200 p-3.5 flex items-start gap-2.5 text-rose-800 text-xs font-medium">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5"/>
               <span>{errorMessage}</span>
             </div>
           )}
@@ -1167,7 +1217,6 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
         <div className="lg:col-span-7 space-y-4">
           {/* Toolbar */}
           <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 flex flex-wrap items-center justify-between gap-3">
-            {/* Render Mode Toggle */}
             <div className="inline-flex rounded-xl bg-slate-100 p-1">
               <button
                 type="button"
@@ -1193,7 +1242,6 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
               </button>
             </div>
 
-            {/* Page Switcher when Page 2 exists */}
             {hasDiscussionQuestions && (
               <div className="inline-flex rounded-xl bg-slate-100 p-1">
                 <button
@@ -1227,13 +1275,12 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  <Columns className="w-3.5 h-3.5" />
+                  <Columns className="w-3.5 h-3.5"/>
                   Both
                 </button>
               </div>
             )}
 
-            {/* Action Buttons */}
             {structuredData && (
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
@@ -1248,7 +1295,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                       : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
                   }`}
                 >
-                  {isEditingPoints ? <Eye className="w-3.5 h-3.5" /> : <Edit3 className="w-3.5 h-3.5" />}
+                  {isEditingPoints ? <Eye className="w-3.5 h-3.5"/> : <Edit3 className="w-3.5 h-3.5"/>}
                   {isEditingPoints ? "Done Editing" : "Edit Points"}
                 </button>
 
@@ -1258,9 +1305,9 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition"
                 >
                   {copiedSuccess ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    <Check className="w-3.5 h-3.5 text-emerald-600"/>
                   ) : (
-                    <Copy className="w-3.5 h-3.5" />
+                    <Copy className="w-3.5 h-3.5"/>
                   )}
                   {copiedSuccess ? "Copied" : "Copy Text"}
                 </button>
@@ -1271,7 +1318,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                   onClick={handleRegenerateArtOnly}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 disabled:opacity-50 transition"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5 ${isGenerating ? "animate-spin" : ""}`} />
+                  <RefreshCw ""}`} "animate-spin" ${isGenerating : ? className="{`w-3.5" h-3.5/>
                   New Art
                 </button>
 
@@ -1281,9 +1328,9 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition"
                 >
                   {downloadSuccess ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-emerald-400"/>
                   ) : (
-                    <Download className="w-3.5 h-3.5" />
+                    <Download className="w-3.5 h-3.5"/>
                   )}
                   {hasDiscussionQuestions ? "Download Both" : "Download PNG"}
                 </button>
@@ -1387,7 +1434,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
             {!structuredData && !isGenerating ? (
               <div className="text-center max-w-md py-12">
                 <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-4">
-                  <Sparkles className="w-7 h-7" />
+                  <Sparkles className="w-7 h-7"/>
                 </div>
                 <h3 className="text-base font-extrabold text-slate-900">
                   Ready to Illustrate Your Sermon
@@ -1427,7 +1474,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                           onClick={() => handleDownload("page1")}
                           className="text-xs font-bold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1"
                         >
-                          <Download className="w-3.5 h-3.5" />
+                          <Download className="w-3.5 h-3.5"/>
                           PNG
                         </button>
                       )}
@@ -1442,7 +1489,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                         />
                       ) : (
                         <div className="w-full h-full flex flex-col items-center justify-center text-white/80 p-6 text-center">
-                          <RefreshCw className="w-7 h-7 animate-spin mb-3 text-indigo-400" />
+                          <RefreshCw className="w-7 h-7 animate-spin mb-3 text-indigo-400"/>
                           <p className="text-xs font-semibold">
                             {generationStep || "Rendering Page 1..."}
                           </p>
@@ -1470,7 +1517,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                             onClick={() => handleDownload("page2")}
                             className="text-xs font-bold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1"
                           >
-                            <Download className="w-3.5 h-3.5" />
+                            <Download className="w-3.5 h-3.5"/>
                             PNG
                           </button>
                         )}
@@ -1485,7 +1532,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                           />
                         ) : (
                           <div className="w-full h-full flex flex-col items-center justify-center text-white/80 p-6 text-center">
-                            <RefreshCw className="w-7 h-7 animate-spin mb-3 text-indigo-400" />
+                            <RefreshCw className="w-7 h-7 animate-spin mb-3 text-indigo-400"/>
                             <p className="text-xs font-semibold">
                               {generationStep || "Illustrating Discussion Guide..."}
                             </p>
