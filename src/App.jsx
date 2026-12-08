@@ -21,43 +21,50 @@ import {
 
 const SAMPLE_SERMONS = [
   {
-    label: "Sample 1: Faith That Reaches Out",
-    text: `# Faith That Reaches Out
-Pastor David Lin • Luke 8:43-48 (KJV)
+    label: "Sample 1: The Power of a Touch",
+    text: `# The Power of a Touch
+Rev. Joe Ellis
 
-“And a woman having an issue of blood twelve years, which had spent all her living upon physicians, neither could be healed of any, came behind him, and touched the border of his garment: and immediately her issue of blood stanched.”
+Luke 8:43-46
+“Now a woman, having a flow of blood for twelve years, who had spent all her livelihood on physicians and could not be healed by any, came from behind and touched the border of His garment. And immediately her flow of blood stopped. And Jesus said, “Who touched Me?” When all denied it, Peter and those with him said, “Master, the multitudes throng and press You, and You say, ‘Who touched Me?’ ” But Jesus said, “Somebody touched Me, for I perceived power going out from Me.””
 
-1. Intentional Faith Requires Action
-True faith always moves beyond passive hope into deliberate action. She pressed through the crowd because she believed a single touch would restore her.
+True faith will always have some type of intentional action behind it. 
 
-2. Crowd Contact vs. Desperate Touch
-Multitudes were thronging and pressing around Jesus, yet He immediately noticed one intentional touch of faith. There is casual proximity, and there is a touch that draws out grace.
+Multitudes of people were touching Jesus. But He still felt the woman’s touch. There is a touch, and there is a TOUCH. 
 
-3. Honesty Before the Savior
-When Jesus asked who touched Him, she came trembling and declared the whole truth before everyone. Faith brings our hidden struggles into the light of His mercy.
+Don’t minimise the importance of desperation. Don’t minimise the importance of hunger. Don’t minimise the importance of fervency.
 
-4. Peace That Makes Us Whole
-“Daughter, be of good comfort: thy faith hath made thee whole; go in peace.” — Luke 8:48
-Jesus gives more than physical relief; He restores dignity, peace, and wholeness.`,
+Yes, everyone is given a measure of faith. But there is a faith that releases a measure of God. There is an ability for us to touch God the way the woman did, if we were desperate enough. 
+
+Luke 11:1
+“Now it came to pass, as He was praying in a certain place, when He ceased, that one of His disciples said to Him, “Lord, teach us to pray, as John also taught his disciples.””
+
+There is prayer and then there is the PRAYER that will loose the supernatural.`,
   },
   {
-    label: "Sample 2: Speak or Climb",
-    text: `# Speak or Climb
-Pastor Hannah Tan • Joshua 14:12 (KJV)
+    label: "Sample 2: Move It or Climb It",
+    text: `# Move it or Climb it
+Rev. Troy Wickett 
 
-“Now therefore give me this mountain, whereof the LORD spake in that day...”
+Some believers are climbing mountains that God asked you to speak to. Likewise, some of us are speaking to mountains that God asked us to climb. 
 
-1. Discern the Assignment
-Some obstacles are mountains God commands us to speak to in faith, while others are mountains He calls us to climb with endurance.
+Some mountains become appointments with God. They are classrooms where God can teach us. Some are altars. 
 
-2. Heart Preparation Precedes Promise
-God tests and shapes our character in quiet seasons before entrusting us with greater spiritual territory.
+Genesis 22:1
+Sensitivity always precedes assignment. 
+God won’t give you the challenge until He has done the heart test. Where is your heart at? 
+God will give you a direction but He will not give you the details. 
+If we obey God’s voice, there will be a fresh word. Not a word from 10 years ago. 
 
-3. Don't Despise the Valley
-Valleys are where we learn to serve faithfully; mountaintops are where God reveals His glory and perspective.
+Joshua 14:12
+“Now therefore, give me this mountain of which the LORD spoke in that day...”
+Some mountains stand between you and your promise. Others are part of your promise. 
+Every mountain God brings you to, it reveals something about you. Climb your mountain! 
 
-4. The Encounter Is the Reward
-The mountain itself is never the final destination—walking closely with God along the climb is the true prize.`,
+Matthew 17:1-5
+Don’t despise the valleys, because you’ll never get to the top of the mountain without them. Also note, mountains are invitation-only. Only those Jesus invited could come. 
+Valleys are where we serve. Mountains are where God reveals Himself to us.
+“The mountain was never the destination. The experience with God is.”`,
   },
 ];
 
