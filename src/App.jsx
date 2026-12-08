@@ -102,114 +102,37 @@ const PRESET_THEMES = [
     id: "midnight-ember",
     name: "Midnight Ember & Glow",
     bgTop: "#0B1320",
-    bgBottom: "#17253B",
-    cardBg: "rgba(255, 255, 255, 0.08)",
-    headerBg: "rgba(249, 115, 22, 0.22)",
     accent: "#F97316",
-    textPrimary: "#FFFFFF",
-    textSecondary: "#CBD5E1",
-    isDark: true,
     promptHint:
-      "dark atmospheric navy blue background with warm glowing orange and cyan light flares, clean luminous borders",
+      "dark atmospheric navy blue background with warm glowing orange and cyan light flares, luminous glassmorphic header pills, and dramatic rim lighting",
   },
   {
     id: "cobalt-scripture",
     name: "Royal Cobalt & Scripture",
     bgTop: "#13316C",
-    bgBottom: "#1E4B9E",
-    cardBg: "rgba(255, 255, 255, 0.12)",
-    headerBg: "#FFFFFF",
-    headerText: "#13316C",
     accent: "#93C5FD",
-    textPrimary: "#FFFFFF",
-    textSecondary: "#E2E8F0",
-    isDark: true,
     promptHint:
-      "deep cobalt and royal blue textured wash layered with translucent diagonal open Bible scripture pages and soft white light rays",
+      "deep cobalt and royal blue textured wash layered with translucent diagonal open Bible scripture pages, crisp white header pills, and soft light rays",
   },
   {
     id: "teal-rust",
     name: "Distressed Teal & Rust",
     bgTop: "#24434A",
-    bgBottom: "#1A2F35",
-    cardBg: "rgba(15, 23, 42, 0.45)",
-    headerBg: "#F8FAFC",
-    headerText: "#2A5A63",
     accent: "#D96B43",
-    textPrimary: "#FFFFFF",
-    textSecondary: "#E2E8F0",
-    isDark: true,
     promptHint:
-      "textured distressed teal-blue, burnt rust orange, and warm white painted woodgrain background with ripped white paper banner headers",
+      "textured distressed teal-blue, burnt rust orange, and warm painted woodgrain background with ripped white paper banner headers",
   },
   {
     id: "parchment-olive",
     name: "Warm Parchment & Olive",
     bgTop: "#F5F2EB",
-    bgBottom: "#EAE4D7",
-    cardBg: "rgba(255, 255, 255, 0.72)",
-    headerBg: "#3F5E4D",
-    headerText: "#FFFFFF",
-    accent: "#C05621",
-    textPrimary: "#1E293B",
-    textSecondary: "#475569",
-    isDark: false,
+    accent: "#3F5E4D",
     promptHint:
-      "warm textured cream parchment background with sage green, terracotta rust, and cobalt mountain/compass line-art illustrations",
+      "warm textured cream parchment background with sage green header banners, terracotta rust accents, and warm editorial artwork",
   },
 ];
 
-const FONT_STACK =
-  '"Plus Jakarta Sans", "Noto Sans", "Noto Sans Tamil", "Noto Sans Myanmar", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Sans Thai", "Noto Sans Khmer", "Noto Sans Sinhala", "Noto Sans Telugu", "Noto Sans Malayalam", "Noto Sans Devanagari", sans-serif';
-
-function drawRoundedRectPath(ctx, x, y, w, h, r) {
-  const radius = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + radius, y);
-  ctx.lineTo(x + w - radius, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
-  ctx.lineTo(x + w, y + h - radius);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
-  ctx.lineTo(x + radius, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
-  ctx.lineTo(x, y + radius);
-  ctx.quadraticCurveTo(x, y, x + radius, y);
-  ctx.closePath();
-}
-
-function wrapTextLines(ctx, text, maxWidth) {
-  if (!text) return [];
-  const words = text.split(/\s+/);
-  const lines = [];
-  let currentLine = "";
-
-  for (const word of words) {
-    const testLine = currentLine ? `${currentLine} ${word}` : word;
-    if (ctx.measureText(testLine).width <= maxWidth) {
-      currentLine = testLine;
-    } else {
-      if (currentLine) lines.push(currentLine);
-      if (ctx.measureText(word).width > maxWidth) {
-        let chunk = "";
-        for (const char of word) {
-          if (ctx.measureText(chunk + char).width <= maxWidth) {
-            chunk += char;
-          } else {
-            if (chunk) lines.push(chunk);
-            chunk = char;
-          }
-        }
-        currentLine = chunk;
-      } else {
-        currentLine = word;
-      }
-    }
-  }
-  if (currentLine) lines.push(currentLine);
-  return lines;
-}
-
-function extractSlidePalette(imgElement) {
+function extractSlideSwatches(imgElement) {
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
   canvas.width = 64;
@@ -246,33 +169,16 @@ function extractSlidePalette(imgElement) {
     }
   }
 
-  const avgR = Math.round(rSum / count);
-  const avgG = Math.round(gSum / count);
-  const avgB = Math.round(bSum / count);
-  const luminance = (0.299 * avgR + 0.587 * avgG + 0.114 * avgB) / 255;
-  const isDark = luminance < 0.52;
-
   const toHex = (c) => Math.max(0, Math.min(255, c)).toString(16).padStart(2, "0");
-  const baseHex = `#${toHex(avgR)}${toHex(avgG)}${toHex(avgB)}`;
-  const darkerHex = `#${toHex(Math.round(avgR * 0.65))}${toHex(Math.round(avgG * 0.65))}${toHex(
-    Math.round(avgB * 0.65)
-  )}`;
-  const accentHex = `#${toHex(brightR)}${toHex(brightG)}${toHex(brightB)}`;
-
   return {
-    bgTop: isDark ? baseHex : "#F8FAFC",
-    bgBottom: isDark ? darkerHex : baseHex,
-    cardBg: isDark ? "rgba(15, 23, 42, 0.55)" : "rgba(255, 255, 255, 0.85)",
-    headerBg: accentHex,
-    headerText: "#FFFFFF",
-    accent: accentHex,
-    textPrimary: isDark ? "#FFFFFF" : "#0F172A",
-    textSecondary: isDark ? "#E2E8F0" : "#334155",
-    isDark,
+    bgTop: `#${toHex(Math.round(rSum / count))}${toHex(Math.round(gSum / count))}${toHex(
+      Math.round(bSum / count)
+    )}`,
+    accent: `#${toHex(brightR)}${toHex(brightG)}${toHex(brightB)}`,
   };
 }
 
-function compressSlideImage(imgElement) {
+function prepareSlideImage(imgElement) {
   const maxDim = 1920;
   let { width, height } = imgElement;
   if (width > maxDim || height > maxDim) {
@@ -289,10 +195,10 @@ function compressSlideImage(imgElement) {
   canvas.height = height;
   const ctx = canvas.getContext("2d");
   ctx.drawImage(imgElement, 0, 0, width, height);
-  const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.94);
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.94);
   return {
-    dataUrl: compressedDataUrl,
-    base64: compressedDataUrl.split(",")[1],
+    dataUrl,
+    base64: dataUrl.split(",")[1],
     mimeType: "image/jpeg",
   };
 }
@@ -314,10 +220,7 @@ export default function App() {
   const [structuredData, setStructuredData] = useState(null);
   const [page1AiImage, setPage1AiImage] = useState(null);
   const [page2AiImage, setPage2AiImage] = useState(null);
-  const [page1TypesetUrl, setPage1TypesetUrl] = useState(null);
-  const [page2TypesetUrl, setPage2TypesetUrl] = useState(null);
 
-  const [viewMode, setViewMode] = useState("ai");
   const [activePageTab, setActivePageTab] = useState("page1");
   const [isEditingPoints, setIsEditingPoints] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -328,8 +231,6 @@ export default function App() {
 
   const selectedLanguage = LANGUAGES.find((l) => l.code === selectedLangCode) || LANGUAGES[0];
   const selectedPreset = PRESET_THEMES.find((p) => p.id === selectedPresetId) || PRESET_THEMES[0];
-  const activeTheme =
-    slideImage && !usePresetPalette ? slideImage.palette : selectedPreset;
   const hasDiscussionQuestions =
     structuredData?.discussionQuestions && structuredData.discussionQuestions.length > 0;
 
@@ -337,51 +238,17 @@ export default function App() {
     document.title = "Sermon Illustrate Studio";
   }, []);
 
-  useEffect(() => {
-    if (!structuredData) return;
-    let cancelled = false;
-
-    async function renderAllTypesetCanvases() {
-      try {
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
-        }
-        const p1 = await renderPage1Typeset(structuredData, activeTheme, slideImage?.dataUrl);
-        if (!cancelled) setPage1TypesetUrl(p1);
-
-        if (structuredData.discussionQuestions && structuredData.discussionQuestions.length > 0) {
-          const p2 = await renderPage2Typeset(
-            structuredData,
-            activeTheme,
-            slideImage?.dataUrl,
-            selectedAgeGroup
-          );
-          if (!cancelled) setPage2TypesetUrl(p2);
-        } else if (!cancelled) {
-          setPage2TypesetUrl(null);
-        }
-      } catch (e) {
-        console.error("Canvas typeset render error:", e);
-      }
-    }
-
-    renderAllTypesetCanvases();
-    return () => {
-      cancelled = true;
-    };
-  }, [structuredData, activeTheme, slideImage, selectedAgeGroup]);
-
   function handleSlideFile(file) {
     if (!file || !file.type.startsWith("image/")) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
       const img = new Image();
       img.onload = () => {
-        const palette = extractSlidePalette(img);
-        const compressed = compressSlideImage(img);
+        const swatches = extractSlideSwatches(img);
+        const prepared = prepareSlideImage(img);
         setSlideImage({
-          ...compressed,
-          palette,
+          ...prepared,
+          swatches,
         });
         setUsePresetPalette(false);
       };
@@ -390,275 +257,37 @@ export default function App() {
     reader.readAsDataURL(file);
   }
 
-  async function renderPage1Typeset(data, theme, slideDataUrl) {
-    const W = 1080;
-    const H = 1620;
-    const canvas = document.createElement("canvas");
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext("2d");
-
-    const grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, theme.bgTop);
-    grad.addColorStop(1, theme.bgBottom);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-
-    if (slideDataUrl) {
-      await new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => {
-          ctx.save();
-          ctx.globalAlpha = 0.22;
-          const scale = Math.max(W / img.width, H / img.height);
-          const iw = img.width * scale;
-          const ih = img.height * scale;
-          ctx.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih);
-          ctx.restore();
-          resolve();
-        };
-        img.onerror = resolve;
-        img.src = slideDataUrl;
-      });
-    }
-
-    const padX = 64;
-    let curY = 76;
-
-    ctx.fillStyle = theme.textPrimary;
-    ctx.textAlign = "center";
-    ctx.font = `800 56px ${FONT_STACK}`;
-    const titleLines = wrapTextLines(ctx, (data.title || "SERMON SUMMARY").toUpperCase(), W - padX * 2);
-    for (const line of titleLines.slice(0, 2)) {
-      ctx.fillText(line, W / 2, curY + 46);
-      curY += 66;
-    }
-
-    curY += 10;
-    ctx.font = `700 26px ${FONT_STACK}`;
-    ctx.fillStyle = theme.accent;
-    const subtitle = [data.speaker, data.primaryScripture].filter(Boolean).join("  •  ");
-    ctx.fillText(subtitle, W / 2, curY + 22);
-    curY += 54;
-
-    const sections = (data.sections || []).slice(0, 4);
-    const remainingH = H - curY - 56;
-    const gapY = 24;
-    const cardH = Math.floor((remainingH - gapY * (sections.length - 1)) / Math.max(1, sections.length));
-
-    sections.forEach((sec, idx) => {
-      const cardY = curY + idx * (cardH + gapY);
-
-      ctx.save();
-      drawRoundedRectPath(ctx, padX, cardY, W - padX * 2, cardH, 20);
-      ctx.fillStyle = theme.cardBg;
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = theme.isDark ? "rgba(255,255,255,0.14)" : "rgba(15,23,42,0.10)";
-      ctx.stroke();
-      ctx.restore();
-
-      const pillH = 48;
-      ctx.save();
-      drawRoundedRectPath(ctx, padX + 24, cardY + 20, W - padX * 2 - 48, pillH, 12);
-      ctx.fillStyle = theme.headerBg || theme.accent;
-      ctx.fill();
-      ctx.restore();
-
-      ctx.textAlign = "left";
-      ctx.font = `800 25px ${FONT_STACK}`;
-      ctx.fillStyle = theme.headerText || "#FFFFFF";
-      const headerLabel = `${idx + 1}. ${(sec.heading || "").toUpperCase()}${
-        sec.scripture ? `  (${sec.scripture})` : ""
-      }`;
-      const clippedHeader = wrapTextLines(ctx, headerLabel, W - padX * 2 - 80)[0] || headerLabel;
-      ctx.fillText(clippedHeader, padX + 42, cardY + 52);
-
-      let textY = cardY + 98;
-      const maxTextW = W - padX * 2 - 56;
-      const quotes = sec.quotes || [];
-
-      quotes.forEach((quote, qIdx) => {
-        ctx.font = qIdx === 0 ? `700 24px ${FONT_STACK}` : `500 22px ${FONT_STACK}`;
-        ctx.fillStyle = qIdx === 0 ? theme.textPrimary : theme.textSecondary;
-        const lines = wrapTextLines(ctx, quote, maxTextW);
-        for (const line of lines) {
-          if (textY < cardY + cardH - 18) {
-            ctx.fillText(line, padX + 28, textY);
-            textY += 32;
-          }
-        }
-        textY += 10;
-      });
-    });
-
-    return canvas.toDataURL("image/png");
-  }
-
-  async function renderPage2Typeset(data, theme, slideDataUrl, ageGroupLabel) {
-    const W = 1080;
-    const H = 1620;
-    const canvas = document.createElement("canvas");
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext("2d");
-
-    const grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, theme.bgTop);
-    grad.addColorStop(1, theme.bgBottom);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-
-    if (slideDataUrl) {
-      await new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => {
-          ctx.save();
-          ctx.globalAlpha = 0.2;
-          const scale = Math.max(W / img.width, H / img.height);
-          const iw = img.width * scale;
-          const ih = img.height * scale;
-          ctx.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih);
-          ctx.restore();
-          resolve();
-        };
-        img.onerror = resolve;
-        img.src = slideDataUrl;
-      });
-    }
-
-    const padX = 64;
-    let curY = 74;
-
-    ctx.save();
-    const badgeText = `SMALL GROUP DISCUSSION  •  ${ageGroupLabel.toUpperCase()}`;
-    ctx.font = `800 21px ${FONT_STACK}`;
-    const badgeW = Math.min(W - padX * 2, ctx.measureText(badgeText).width + 48);
-    drawRoundedRectPath(ctx, (W - badgeW) / 2, curY, badgeW, 44, 22);
-    ctx.fillStyle = theme.headerBg || theme.accent;
-    ctx.fill();
-    ctx.fillStyle = theme.headerText || "#FFFFFF";
-    ctx.textAlign = "center";
-    ctx.fillText(badgeText, W / 2, curY + 29);
-    ctx.restore();
-
-    curY += 74;
-    ctx.fillStyle = theme.textPrimary;
-    ctx.font = `800 48px ${FONT_STACK}`;
-    const titleLines = wrapTextLines(
-      ctx,
-      (data.discussionTitle || data.title || "DISCUSSION GUIDE").toUpperCase(),
-      W - padX * 2
-    );
-    for (const line of titleLines.slice(0, 2)) {
-      ctx.fillText(line, W / 2, curY + 38);
-      curY += 56;
-    }
-
-    curY += 8;
-    ctx.font = `600 24px ${FONT_STACK}`;
-    ctx.fillStyle = theme.accent;
-    ctx.fillText([data.speaker, data.primaryScripture].filter(Boolean).join("  •  "), W / 2, curY + 20);
-    curY += 52;
-
-    const questions = (data.discussionQuestions || []).slice(0, 4);
-    const remainingH = H - curY - 56;
-    const gapY = 24;
-    const cardH = Math.floor(
-      (remainingH - gapY * (questions.length - 1)) / Math.max(1, questions.length)
-    );
-
-    questions.forEach((item, idx) => {
-      const cardY = curY + idx * (cardH + gapY);
-
-      ctx.save();
-      drawRoundedRectPath(ctx, padX, cardY, W - padX * 2, cardH, 20);
-      ctx.fillStyle = theme.cardBg;
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = theme.isDark ? "rgba(255,255,255,0.14)" : "rgba(15,23,42,0.10)";
-      ctx.stroke();
-      ctx.restore();
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(padX + 46, cardY + 48, 22, 0, Math.PI * 2);
-      ctx.fillStyle = theme.headerBg || theme.accent;
-      ctx.fill();
-      ctx.fillStyle = theme.headerText || "#FFFFFF";
-      ctx.font = `800 22px ${FONT_STACK}`;
-      ctx.textAlign = "center";
-      ctx.fillText(`${idx + 1}`, padX + 46, cardY + 56);
-      ctx.restore();
-
-      ctx.textAlign = "left";
-      if (item.scriptureHook) {
-        ctx.font = `700 20px ${FONT_STACK}`;
-        ctx.fillStyle = theme.accent;
-        ctx.fillText(item.scriptureHook, padX + 84, cardY + 55);
-      }
-
-      let textY = cardY + 96;
-      const maxTextW = W - padX * 2 - 56;
-
-      ctx.font = `700 25px ${FONT_STACK}`;
-      ctx.fillStyle = theme.textPrimary;
-      const qLines = wrapTextLines(ctx, item.question, maxTextW);
-      for (const line of qLines) {
-        if (textY < cardY + cardH - 42) {
-          ctx.fillText(line, padX + 28, textY);
-          textY += 34;
-        }
-      }
-
-      if (item.followUpPrompt) {
-        textY += 8;
-        ctx.font = `500 21px ${FONT_STACK}`;
-        ctx.fillStyle = theme.textSecondary;
-        const fLines = wrapTextLines(ctx, `→ ${item.followUpPrompt}`, maxTextW);
-        for (const line of fLines) {
-          if (textY < cardY + cardH - 16) {
-            ctx.fillText(line, padX + 28, textY);
-            textY += 29;
-          }
-        }
-      }
-    });
-
-    return canvas.toDataURL("image/png");
-  }
-
   function buildPage1ImagePrompt(data) {
     const themeInstruction =
       slideImage && !usePresetPalette
-        ? "Match the exact color palette, background textures, lighting, and visual mood of the attached church title slide image (ignoring any auditorium, walls, or screen bezels)."
+        ? "Match the exact color palette, background textures, lighting, and dramatic visual mood of the attached church title slide image (ignoring any auditorium, walls, or screen bezels)."
         : `Visual style: ${selectedPreset.promptHint}.`;
 
     const sectionsText = (data.sections || [])
       .slice(0, 4)
       .map(
         (s, i) =>
-          `${i + 1}. Header: "${s.heading.toUpperCase()}"${
+          `${i + 1}. Header Banner: "${s.heading.toUpperCase()}"${
             s.scripture ? ` (${s.scripture})` : ""
-          } — Text: ${s.quotes.map((q) => `"${q}"`).join(" • ")}`
+          } — Quotes & Points: ${s.quotes.map((q) => `"${q}"`).join(" • ")}`
       )
       .join("\n");
 
     return `A flat, front-facing full-bleed 2:3 vertical portrait church sermon infographic poster in ${selectedLanguage.name}.
 ${themeInstruction}
-Typography style: clean modern geometric humanist sans-serif typography inspired by Plus Jakarta Sans, bold high-contrast headings, legible medium-weight body text.
+Typography style: clean modern geometric humanist sans-serif typography inspired by Plus Jakarta Sans, bold high-contrast uppercase headings inside luminous rounded pill banners, and crisp, legible medium-weight body text.
 Top Header:
-- Bold Title: "${(data.title || "").toUpperCase()}"
+- Bold Display Title: "${(data.title || "").toUpperCase()}"
 - Subtitle: "${[data.speaker, data.primaryScripture].filter(Boolean).join(" • ")}"
-Structured into 4 clear, balanced horizontal sections. Each section must have a high-contrast rounded header banner, crisp legible body quotes, and a bespoke cinematic spot illustration on the right or left side depicting the biblical imagery or metaphor of that point. Use dramatic atmospheric lighting, subtle light flares, and deep depth-of-field matching the attached title slide.:
+Structured into 4 clear, balanced horizontal sections. Each section must include a high-contrast rounded header banner, crisp legible body quotes, and a bespoke cinematic spot illustration on the right or left side depicting the biblical imagery or metaphor of that point, with subtle glowing light flares and deep depth-of-field:
 ${sectionsText}
-Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frames, or mockups. Render only the exact text listed above.`;
+Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frames, or mockups. Render only the exact text listed above with accurate spelling.`;
   }
 
   function buildPage2ImagePrompt(data) {
     const themeInstruction =
       slideImage && !usePresetPalette
-        ? "Match the exact color palette, background textures, lighting, and visual mood of the attached church title slide image (ignoring any auditorium, walls, or screen bezels)."
+        ? "Match the exact color palette, background textures, lighting, and dramatic visual mood of the attached church title slide image (ignoring any auditorium, walls, or screen bezels)."
         : `Visual style: ${selectedPreset.promptHint}.`;
 
     const questionsText = (data.discussionQuestions || [])
@@ -674,11 +303,11 @@ ${themeInstruction}
 Typography style: clean modern geometric humanist sans-serif typography inspired by Plus Jakarta Sans, bold high-contrast headings, legible medium-weight body text.
 Top Header:
 - Top Pill Badge: "SMALL GROUP DISCUSSION • ${selectedAgeGroup.toUpperCase()}"
-- Bold Title: "${(data.discussionTitle || data.title || "").toUpperCase()}"
+- Bold Display Title: "${(data.discussionTitle || data.title || "").toUpperCase()}"
 - Subtitle: "${[data.speaker, data.primaryScripture].filter(Boolean).join(" • ")}"
-Structured into 4 numbered discussion cards with subtle conversational/scripture icons and high-contrast readable text:
+Structured into 4 numbered discussion cards with luminous numbered badges, subtle thematic spot illustrations, and crisp high-contrast readable text:
 ${questionsText}
-Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frames, or mockups. Render only the exact text listed above.`;
+Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frames, or mockups. Render only the exact text listed above with accurate spelling.`;
   }
 
   async function callIllustrateApi(prompt) {
@@ -710,6 +339,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
     setErrorMessage("");
     setPage1AiImage(null);
     setPage2AiImage(null);
+    setIsEditingPoints(false);
 
     try {
       setGenerationStep(
@@ -758,23 +388,24 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
     }
   }
 
-  async function handleRegenerateArtOnly() {
+  async function handleReIllustrate() {
     if (!structuredData) return;
     setIsGenerating(true);
     setErrorMessage("");
+    setIsEditingPoints(false);
 
     try {
-      setGenerationStep("Re-illustrating Page 1 artwork...");
+      setGenerationStep("Illustrating Page 1...");
       const p1Url = await callIllustrateApi(buildPage1ImagePrompt(structuredData));
       setPage1AiImage(p1Url);
 
       if (hasDiscussionQuestions) {
-        setGenerationStep("Re-illustrating Page 2 artwork...");
+        setGenerationStep("Illustrating Page 2...");
         const p2Url = await callIllustrateApi(buildPage2ImagePrompt(structuredData));
         setPage2AiImage(p2Url);
       }
     } catch (err) {
-      setErrorMessage(err.message || "Failed to regenerate artwork.");
+      setErrorMessage(err.message || "Failed to generate infographic.");
     } finally {
       setIsGenerating(false);
       setGenerationStep("");
@@ -831,14 +462,12 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "");
-    const p1Source = viewMode === "ai" && page1AiImage ? page1AiImage : page1TypesetUrl;
-    const p2Source = viewMode === "ai" && page2AiImage ? page2AiImage : page2TypesetUrl;
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
-    if (which === "both" && isMobile && p1Source && p2Source && navigator.canShare) {
+    if (which === "both" && isMobile && page1AiImage && page2AiImage && navigator.canShare) {
       try {
-        const f1 = await dataUrlToFile(p1Source, `sermon-illustrate-${slug}-${selectedLangCode}-p1.png`);
-        const f2 = await dataUrlToFile(p2Source, `sermon-illustrate-${slug}-${selectedLangCode}-p2-discussion.png`);
+        const f1 = await dataUrlToFile(page1AiImage, `sermon-illustrate-${slug}-${selectedLangCode}-p1.png`);
+        const f2 = await dataUrlToFile(page2AiImage, `sermon-illustrate-${slug}-${selectedLangCode}-p2-discussion.png`);
         if (navigator.canShare({ files: [f1, f2] })) {
           await navigator.share({ files: [f1, f2], title: structuredData.title || "Sermon Infographic" });
           setDownloadSuccess(true);
@@ -850,12 +479,12 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
       }
     }
 
-    if (which === "page1" || which === "both") {
-      await triggerPngDownload(p1Source, `sermon-illustrate-${slug}-${selectedLangCode}-p1.png`);
+    if ((which === "page1" || which === "both") && page1AiImage) {
+      await triggerPngDownload(page1AiImage, `sermon-illustrate-${slug}-${selectedLangCode}-p1.png`);
     }
-    if ((which === "page2" || which === "both") && p2Source) {
+    if ((which === "page2" || which === "both") && page2AiImage) {
       setTimeout(() => {
-        triggerPngDownload(p2Source, `sermon-illustrate-${slug}-${selectedLangCode}-p2-discussion.png`);
+        triggerPngDownload(page2AiImage, `sermon-illustrate-${slug}-${selectedLangCode}-p2-discussion.png`);
       }, 400);
     }
   }
@@ -912,9 +541,6 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
       return next;
     });
   }
-
-  const activePage1Src = viewMode === "ai" && page1AiImage ? page1AiImage : page1TypesetUrl;
-  const activePage2Src = viewMode === "ai" && page2AiImage ? page2AiImage : page2TypesetUrl;
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
@@ -1030,7 +656,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                   className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700"
                 >
                   <Palette className="w-3.5 h-3.5" />
-                  {usePresetPalette ? "Use Slide Colors" : "Use Preset Theme"}
+                  {usePresetPalette ? "Use Slide Theme" : "Use Preset Theme"}
                 </button>
               )}
             </div>
@@ -1070,7 +696,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                   Click or drag & drop sermon title slide
                 </p>
                 <p className="text-[11px] text-slate-400 mt-1">
-                  Extracts colors, textures & visual theme automatically
+                  Matches colors, textures & lighting automatically
                 </p>
               </div>
             ) : (
@@ -1085,14 +711,14 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                     <div className="flex items-center gap-1.5">
                       <span
                         className="w-4 h-4 rounded-full border border-white/60"
-                        style={{ backgroundColor: slideImage.palette.bgTop }}
+                        style={{ backgroundColor: slideImage.swatches.bgTop }}
                       />
                       <span
                         className="w-4 h-4 rounded-full border border-white/60"
-                        style={{ backgroundColor: slideImage.palette.accent }}
+                        style={{ backgroundColor: slideImage.swatches.accent }}
                       />
                       <span className="text-[11px] font-semibold text-white ml-1">
-                        Slide Theme Active
+                        {usePresetPalette ? "Preset Override Active" : "Slide Theme Active"}
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -1219,82 +845,58 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
           )}
         </div>
 
-        {/* RIGHT COLUMN: Infographic Studio Preview */}
+        {/* RIGHT COLUMN: Infographic Preview */}
         <div className="lg:col-span-7 space-y-4">
           {/* Toolbar */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex rounded-xl bg-slate-100 p-1">
-              <button
-                type="button"
-                onClick={() => setViewMode("ai")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                  viewMode === "ai"
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                AI Illustrated
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("typeset")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                  viewMode === "typeset"
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                Crisp Typeset
-              </button>
-            </div>
+          {structuredData && (
+            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 flex flex-wrap items-center justify-between gap-3">
+              {hasDiscussionQuestions ? (
+                <div className="inline-flex rounded-xl bg-slate-100 p-1">
+                  <button
+                    type="button"
+                    onClick={() => setActivePageTab("page1")}
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                      activePageTab === "page1"
+                        ? "bg-white text-indigo-700 shadow-sm"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    Page 1: Sermon
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActivePageTab("page2")}
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                      activePageTab === "page2"
+                        ? "bg-white text-indigo-700 shadow-sm"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    Page 2: Discussion
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActivePageTab("both")}
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 transition ${
+                      activePageTab === "both"
+                        ? "bg-white text-indigo-700 shadow-sm"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    <Columns className="w-3.5 h-3.5" />
+                    Both
+                  </button>
+                </div>
+              ) : (
+                <span className="text-xs font-bold text-slate-600 px-1">
+                  2:3 Vertical Portrait • {selectedLanguage.name}
+                </span>
+              )}
 
-            {hasDiscussionQuestions && (
-              <div className="inline-flex rounded-xl bg-slate-100 p-1">
-                <button
-                  type="button"
-                  onClick={() => setActivePageTab("page1")}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
-                    activePageTab === "page1"
-                      ? "bg-white text-indigo-700 shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  Page 1: Sermon
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActivePageTab("page2")}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
-                    activePageTab === "page2"
-                      ? "bg-white text-indigo-700 shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  Page 2: Discussion
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActivePageTab("both")}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 transition ${
-                    activePageTab === "both"
-                      ? "bg-white text-indigo-700 shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  <Columns className="w-3.5 h-3.5" />
-                  Both
-                </button>
-              </div>
-            )}
-
-            {structuredData && (
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={() => {
-                    setIsEditingPoints((v) => !v);
-                    if (!isEditingPoints) setViewMode("typeset");
-                  }}
+                  onClick={() => setIsEditingPoints((v) => !v)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
                     isEditingPoints
                       ? "bg-amber-50 text-amber-800 border-amber-300"
@@ -1302,7 +904,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                   }`}
                 >
                   {isEditingPoints ? <Eye className="w-3.5 h-3.5" /> : <Edit3 className="w-3.5 h-3.5" />}
-                  {isEditingPoints ? "Done Editing" : "Edit Points"}
+                  {isEditingPoints ? "Close Editor" : "Edit Points"}
                 </button>
 
                 <button
@@ -1321,39 +923,50 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                 <button
                   type="button"
                   disabled={isGenerating}
-                  onClick={handleRegenerateArtOnly}
+                  onClick={handleReIllustrate}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 disabled:opacity-50 transition"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isGenerating ? "animate-spin" : ""}`} />
-                  New Art
+                  Re-Illustrate
                 </button>
 
                 <button
                   type="button"
+                  disabled={!page1AiImage}
                   onClick={() => handleDownload(hasDiscussionQuestions ? "both" : "page1")}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-50 transition"
                 >
                   {downloadSuccess ? (
                     <Check className="w-3.5 h-3.5 text-emerald-400" />
                   ) : (
                     <Download className="w-3.5 h-3.5" />
                   )}
-                  {hasDiscussionQuestions ? "Download Both" : "Download PNG"}
+                  {hasDiscussionQuestions ? "Save Both" : "Save Image"}
                 </button>
               </div>
-            )}
-          </div>
+            </div>
+          )}
 
           {/* Inline Points Editor Drawer */}
           {isEditingPoints && structuredData && (
             <div className="bg-white rounded-2xl border border-amber-200 shadow-sm p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-extrabold text-slate-900">
-                  Live Text Editor (Updates Crisp Typeset Preview)
-                </h3>
-                <span className="text-xs text-amber-700 font-semibold">
-                  Changes apply immediately
-                </span>
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-extrabold text-slate-900">
+                    Edit Extracted Text & Re-Illustrate
+                  </h3>
+                  <p className="text-[11px] text-slate-500">
+                    Tweak any wording or scripture below, then click Apply & Re-Illustrate.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={isGenerating}
+                  onClick={handleReIllustrate}
+                  className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition shrink-0"
+                >
+                  Apply & Re-Illustrate
+                </button>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1474,22 +1087,22 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                       <span className="text-xs font-bold text-slate-600">
                         Page 1 • Sermon Summary ({selectedLanguage.name})
                       </span>
-                      {activePage1Src && (
+                      {page1AiImage && (
                         <button
                           type="button"
                           onClick={() => handleDownload("page1")}
                           className="text-xs font-bold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1"
                         >
                           <Download className="w-3.5 h-3.5" />
-                          PNG
+                          Save PNG
                         </button>
                       )}
                     </div>
 
                     <div className="relative w-full aspect-[2/3] rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-lg">
-                      {activePage1Src ? (
+                      {page1AiImage ? (
                         <img
-                          src={activePage1Src}
+                          src={page1AiImage}
                           alt="Sermon Summary Infographic"
                           className="w-full h-full object-cover"
                         />
@@ -1497,7 +1110,7 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                         <div className="w-full h-full flex flex-col items-center justify-center text-white/80 p-6 text-center">
                           <RefreshCw className="w-7 h-7 animate-spin mb-3 text-indigo-400" />
                           <p className="text-xs font-semibold">
-                            {generationStep || "Rendering Page 1..."}
+                            {generationStep || "Illustrating Page 1..."}
                           </p>
                         </div>
                       )}
@@ -1517,22 +1130,22 @@ Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frame
                         <span className="text-xs font-bold text-slate-600">
                           Page 2 • {selectedAgeGroup}
                         </span>
-                        {activePage2Src && (
+                        {page2AiImage && (
                           <button
                             type="button"
                             onClick={() => handleDownload("page2")}
                             className="text-xs font-bold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1"
                           >
                             <Download className="w-3.5 h-3.5" />
-                            PNG
+                            Save PNG
                           </button>
                         )}
                       </div>
 
                       <div className="relative w-full aspect-[2/3] rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-lg">
-                        {activePage2Src ? (
+                        {page2AiImage ? (
                           <img
-                            src={activePage2Src}
+                            src={page2AiImage}
                             alt="Small Group Discussion Questions Infographic"
                             className="w-full h-full object-cover"
                           />
