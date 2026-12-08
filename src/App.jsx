@@ -273,7 +273,7 @@ function extractSlidePalette(imgElement) {
 }
 
 function compressSlideImage(imgElement) {
-  const maxDim = 1280;
+  const maxDim = 1920;
   let { width, height } = imgElement;
   if (width > maxDim || height > maxDim) {
     if (width >= height) {
@@ -289,7 +289,7 @@ function compressSlideImage(imgElement) {
   canvas.height = height;
   const ctx = canvas.getContext("2d");
   ctx.drawImage(imgElement, 0, 0, width, height);
-  const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.86);
+  const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.94);
   return {
     dataUrl: compressedDataUrl,
     base64: compressedDataUrl.split(",")[1],
@@ -650,7 +650,7 @@ Typography style: clean modern geometric humanist sans-serif typography inspired
 Top Header:
 - Bold Title: "${(data.title || "").toUpperCase()}"
 - Subtitle: "${[data.speaker, data.primaryScripture].filter(Boolean).join(" • ")}"
-Structured into 4 clear, balanced visual sections with subtle thematic line-art illustrations and high-contrast readable text:
+Structured into 4 clear, balanced horizontal sections. Each section must have a high-contrast rounded header banner, crisp legible body quotes, and a bespoke cinematic spot illustration on the right or left side depicting the biblical imagery or metaphor of that point. Use dramatic atmospheric lighting, subtle light flares, and deep depth-of-field matching the attached title slide.:
 ${sectionsText}
 Flat 2D graphic filling the entire 2:3 frame edge-to-edge without borders, frames, or mockups. Render only the exact text listed above.`;
   }
