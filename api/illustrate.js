@@ -32,15 +32,16 @@ export default async function handler(req, res) {
     parts.push({ text: prompt });
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.1-flash-image",
-      contents: [{ role: "user", parts }],
-      config: {
-        responseModalities: ["IMAGE"],
-        imageConfig: {
-          aspectRatio: "2:3",
-        },
-      },
-    });
+  model: "gemini-3.1-flash-image",
+  contents: [{ role: "user", parts }],
+  config: {
+    responseModalities: ["IMAGE"],
+    imageConfig: {
+      aspectRatio: "2:3",
+      imageSize: "2K",
+    },
+  },
+});
 
     const imagePart = response.candidates?.[0]?.content?.parts?.find(
       (p) => p.inlineData
