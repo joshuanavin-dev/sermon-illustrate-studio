@@ -2,9 +2,29 @@ import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
+const rateMap = new Map();
+function isRateLimited(ip, limit = 25) {
+  const now = Date.now();
+  const windowMs = 60 * 60 * 1000;
+  const entry = rateMap.get(ip) || { count: 0, start: now };
+  if (now - entry.start > windowMs) {
+    entry.count = 1;
+    entry.start = now;
+  } else {
+    entry.count += 1;
+  }
+  rateMap.set(ip, entry);
+  return entry.count > limit;
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  const clientIp = req.headers["x-forwarded-for"]?.split(",")[0] || "unknown";
+  if (isRateLimited(clientIp, 25)) {
+    return res.status(429).json({ error: "Hourly image generation limit reached. Please try again later." });
   }
 
   if (process.env.CHURCH_ACCESS_CODE) {
@@ -32,16 +52,16 @@ export default async function handler(req, res) {
     parts.push({ text: prompt });
 
     const response = await ai.models.generateContent({
-  model: "gemini-3.1-flash-image",
-  contents: [{ role: "user", parts }],
-  config: {
-    responseModalities: ["IMAGE"],
-    imageConfig: {
-      aspectRatio: "2:3",
-      imageSize: "2K",
-    },
-  },
-});
+      model: "gemini-3.1-flash-image",
+      contents: [{ role: "user", parts }],
+      config: {
+        responseModalities: ["IMAGE"],
+        imageConfig: {
+          aspectRatio: "2:3",
+          imageSize: "2K",
+        },
+      },
+    });
 
     const imagePart = response.candidates?.[0]?.content?.parts?.find(
       (p) => p.inlineData
